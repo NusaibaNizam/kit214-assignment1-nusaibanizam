@@ -1,0 +1,7 @@
+schema: "classroom50/repo-config/v1"
+classroom: "kit214"
+assignment: "assignment1"
+owner:
+  username: "NusaibaNizam"
+  id: 53972786
+  accepted_at: "2026-08-17T05:13:38Z"
