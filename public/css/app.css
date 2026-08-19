@@ -1,0 +1,216 @@
+/* =========================================================
+   KIT514 Secure — single stylesheet
+   ========================================================= */
+
+/* ---- Reset & base ---- */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: #0f172a;
+    color: #e2e8f0;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ---- Header / nav ---- */
+header {
+    background: #1e293b;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #334155;
+}
+
+header strong {
+    color: #f8fafc;
+}
+
+header a {
+    color: #93c5fd;
+    text-decoration: none;
+    margin-left: 1rem;
+}
+
+header a:hover {
+    text-decoration: underline;
+}
+
+.greeting {
+    color: #94a3b8;
+    margin-right: .75rem;
+}
+
+.inline-form {
+    display: inline;
+}
+
+.logout-btn {
+    width: auto;
+    margin: 0;
+    padding: .35rem .8rem;
+    font-size: .85rem;
+    background: #475569;
+}
+
+.logout-btn:hover {
+    background: #334155;
+}
+
+/* ---- Layout / main ---- */
+main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+}
+
+/* ---- Card container ---- */
+.card {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 2rem;
+    width: 100%;
+    max-width: 440px;
+}
+
+.card-wide {
+    max-width: 600px;
+}
+
+h1 {
+    margin-top: 0;
+    color: #f8fafc;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #334155;
+    margin: 1.25rem 0;
+}
+
+/* ---- Forms ---- */
+label {
+    display: block;
+    margin: .75rem 0 .25rem;
+    color: #cbd5e1;
+    font-size: .9rem;
+}
+
+input[type=text],
+input[type=email],
+input[type=password] {
+    width: 100%;
+    padding: .6rem .75rem;
+    border: 1px solid #475569;
+    border-radius: 6px;
+    background: #0f172a;
+    color: #f8fafc;
+    font-size: .95rem;
+}
+
+input:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, .2);
+}
+
+button {
+    background: #3b82f6;
+    color: #fff;
+    padding: .65rem 1.25rem;
+    border: none;
+    border-radius: 6px;
+    font-size: .95rem;
+    cursor: pointer;
+    margin-top: 1rem;
+    width: 100%;
+}
+
+button:hover {
+    background: #2563eb;
+}
+
+.remember {
+    display: block;
+    margin-top: 1rem;
+    color: #cbd5e1;
+    font-size: .9rem;
+}
+
+.remember input {
+    margin-right: .4rem;
+}
+
+/* ---- Password field with Show/Hide button ---- */
+.input-group {
+    position: relative;
+}
+
+.pw-toggle {
+    position: absolute;
+    right: .4rem;
+    top: .4rem;
+    width: auto;
+    margin: 0;
+    padding: .25rem .6rem;
+    font-size: .75rem;
+    background: #475569;
+}
+
+.pw-toggle:hover {
+    background: #334155;
+}
+
+/* ---- Errors ---- */
+.errors {
+    background: #7f1d1d;
+    border: 1px solid #b91c1c;
+    padding: .75rem 1rem;
+    border-radius: 6px;
+    color: #fecaca;
+    margin-bottom: 1rem;
+}
+
+.errors ul {
+    margin: 0;
+    padding-left: 1.25rem;
+}
+
+.errors li {
+    margin: .15rem 0;
+}
+
+/* ---- Text helpers ---- */
+.muted {
+    color: #94a3b8;
+}
+
+.footnote {
+    color: #64748b;
+    font-size: .85rem;
+}
+
+.hint {
+    color: #64748b;
+    font-weight: normal;
+}
+
+a.link {
+    color: #93c5fd;
+    font-size: .9rem;
+    display: inline-block;
+    margin-top: 1rem;
+    text-decoration: none;
+}
+
+a.link:hover {
+    text-decoration: underline;
+}
