@@ -13,7 +13,7 @@
 <body>
     <header>
         <strong>KIT514 Secure</strong>
-        <nav>
+        <nav class="nav-actions">
             @auth
                 <span>Hi, {{ auth()->user()->name }}</span>
                 <form method="POST" action="{{ route('logout') }}">

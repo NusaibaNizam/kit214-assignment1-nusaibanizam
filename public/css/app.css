@@ -214,3 +214,13 @@ a.link {
 a.link:hover {
     text-decoration: underline;
 }
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.nav-actions form {
+    margin: 0;
+}
