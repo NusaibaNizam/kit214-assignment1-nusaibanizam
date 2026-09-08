@@ -25,6 +25,6 @@ class User extends Authenticatable
         'password'          => 'hashed',
         'full_name'         => \App\Casts\EncryptedRsa::class,
         'phone'             => \App\Casts\EncryptedRsa::class,
-        'location'           => \App\Casts\EncryptedRsa::class,
+        'location'          => \App\Casts\EncryptedRsa::class,
     ];
 }
