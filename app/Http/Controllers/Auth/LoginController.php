@@ -34,18 +34,40 @@ class LoginController extends Controller
      */
     public function store(Request $request)
     {
+        $request->attributes->set('access_allowed', false);
+        $request->attributes->set('access_event', 'login_validation_failed');
+        $request->attributes->set(
+            'access_reason',
+            'Login form validation failed'
+        );
+
         $credentials = $request->validate([
             'email' => 'required|email',
             'password' => 'required|string'
         ]);
 
-        if(Auth::attempt($credentials, $request->boolean('remember'))) {
+        if (Auth::attempt($credentials, $request->boolean('remember'))) {
+            $request->attributes->set('access_allowed', true);
+            $request->attributes->set('access_event', 'login_success');
+            $request->attributes->set(
+                'access_reason',
+                'Credentials accepted'
+            );
+
             $request->session()->regenerate();
 
             return redirect()->intended(route('home'));
         }
 
-        return back()->withErrors(['email' => 'Login incorrect'])->onlyInput('email');
+        $request->attributes->set('access_allowed', false);
+        $request->attributes->set('access_event', 'login_failed');
+        $request->attributes->set(
+            'access_reason',
+            'Invalid username or password'
+        );
+        return back()
+            ->withErrors(['email' => 'Login incorrect'])
+            ->onlyInput('email');
     }
 
     /**
@@ -56,6 +78,13 @@ class LoginController extends Controller
      */
     public function destroy(Request $request)
     {
+        $request->attributes->set('access_allowed', true);
+        $request->attributes->set('access_event', 'logout');
+        $request->attributes->set(
+            'access_reason',
+            'User logged out'
+        );
+
         Auth::logout();
 
         $request->session()->invalidate();
