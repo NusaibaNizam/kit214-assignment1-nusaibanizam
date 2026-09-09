@@ -224,3 +224,265 @@ a.link:hover {
 .nav-actions form {
     margin: 0;
 }
+.logs-page {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.logs-heading {
+    margin-bottom: 1.5rem;
+}
+
+.logs-heading h1 {
+    margin-bottom: 0.35rem;
+    color: #f8fafc;
+}
+
+.logs-heading p {
+    margin: 0;
+    color: #94a3b8;
+}
+
+/* Filter panel */
+.logs-filter {
+    display: flex;
+    align-items: end;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    padding: 1rem;
+    margin-bottom: 1rem;
+
+    background: rgba(15, 23, 42, 0.88);
+    border: 1px solid #334c7a;
+    border-radius: 12px;
+
+    box-shadow:
+        0 0 20px rgba(37, 99, 235, 0.10),
+        inset 0 1px 0 rgba(148, 163, 184, 0.05);
+}
+
+.logs-filter label {
+    display: block;
+    margin-bottom: 0.35rem;
+    color: #cbd5e1;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.logs-filter input {
+    width: 270px;
+    padding: 0.7rem 0.8rem;
+
+    border: 1px solid #3b527d;
+    border-radius: 7px;
+
+    background: #0b162c;
+    color: #e2e8f0;
+}
+
+.logs-filter input::placeholder {
+    color: #64748b;
+}
+
+.logs-filter input:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.18);
+}
+
+/* Buttons */
+.logs-button,
+.logs-link {
+    display: inline-block;
+    padding: 0.7rem 0.95rem;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.logs-button {
+    border: 0;
+    background: #2563eb;
+    color: white;
+}
+
+.logs-button:hover {
+    background: #3b82f6;
+}
+
+.logs-link {
+    background: #1e293b;
+    color: #cbd5e1;
+    border: 1px solid #334155;
+}
+
+.logs-link:hover {
+    background: #26344d;
+}
+
+/* Tabs */
+.logs-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.logs-tab {
+    padding: 0.55rem 0.9rem;
+    border-radius: 7px;
+    background: #16233b;
+    color: #94a3b8;
+    border: 1px solid #334155;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.logs-tab:hover {
+    color: #e2e8f0;
+    border-color: #3b527d;
+}
+
+.logs-tab.active {
+    background: #2563eb;
+    color: white;
+    border-color: #3b82f6;
+}
+
+/* Table */
+.logs-table-wrapper {
+    overflow-x: auto;
+    border: 1px solid #334c7a;
+    border-radius: 12px;
+
+    box-shadow:
+        0 0 25px rgba(37, 99, 235, 0.10);
+}
+
+.logs-table {
+    width: 100%;
+    min-width: 1150px;
+    border-collapse: collapse;
+    background: #0f1b33;
+}
+
+.logs-table th {
+    padding: 0.9rem;
+    background: #172b5c;
+    color: #e2e8f0;
+    text-align: left;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    border-bottom: 1px solid #3b527d;
+}
+
+.logs-table td {
+    padding: 0.85rem;
+    border-top: 1px solid #233453;
+    color: #cbd5e1;
+    vertical-align: top;
+}
+
+.logs-table tbody tr:hover {
+    background: #152746;
+}
+
+/* Request */
+.request-line {
+    display: block;
+    max-width: 380px;
+    overflow-wrap: anywhere;
+    color: #e2e8f0;
+    font-weight: 600;
+}
+
+.request-method {
+    color: #60a5fa;
+}
+
+.route-name {
+    color: #94a3b8;
+    font-size: 0.85rem;
+}
+
+/* Badges */
+.badge {
+    display: inline-block;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.badge-success {
+    background: #123c2b;
+    color: #86efac;
+}
+
+.badge-warning {
+    background: #453615;
+    color: #fcd34d;
+}
+
+.badge-danger {
+    background: #451c25;
+    color: #fca5a5;
+}
+
+/* Empty state */
+.logs-empty {
+    padding: 2rem;
+    border: 1px dashed #3b527d;
+    border-radius: 12px;
+    background: rgba(15, 23, 42, 0.75);
+    color: #94a3b8;
+    text-align: center;
+}
+
+/* List view */
+.logs-list {
+    display: grid;
+    gap: 1rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.logs-list-item {
+    padding: 1.25rem;
+
+    border: 1px solid #334c7a;
+    border-radius: 12px;
+
+    background: #0f1b33;
+
+    box-shadow:
+        0 0 20px rgba(37, 99, 235, 0.08);
+}
+
+.logs-list-item:hover {
+    border-color: #4f70ad;
+    background: #12203b;
+}
+
+.logs-list-request {
+    margin-bottom: 1rem;
+    font-size: 1rem;
+}
+
+.logs-list-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 1rem;
+}
+
+.log-label {
+    display: block;
+    margin-bottom: 0.2rem;
+    color: #64748b;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
