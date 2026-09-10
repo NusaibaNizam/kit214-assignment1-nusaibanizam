@@ -5,6 +5,7 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\AccessLogController;
 use App\Http\Controllers\NasaController;
+use App\Http\Controllers\TwoFactorController;
 
 /*
 |--------------------------------------------------------------------------
@@ -31,5 +32,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/nasa', [NasaController::class, 'index'])->name('nasa.index');
     Route::post('/nasa', [NasaController::class, 'search'])->name('nasa.search');
     Route::get('/access-log', [AccessLogController::class, 'index'])->name('access-log');
+    Route::get('/two-factor/setup', [TwoFactorController::class, 'setup'])->name('two-factor.setup');
+    Route::post('/two-factor/setup/confirm', [TwoFactorController::class, 'confirmSetup'])->name('two-factor.setup.confirm');
+    Route::post('/two-factor/setup/skip', [TwoFactorController::class, 'skip'])->name('two-factor.setup.skip');
     Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
 });

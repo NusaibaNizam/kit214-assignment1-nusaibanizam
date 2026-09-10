@@ -705,3 +705,202 @@ a.link:hover {
         min-height: 280px;
     }
 }
+
+/* Two-Factor Authentication */
+
+.two-factor-card {
+    width: 100%;
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 2.25rem;
+    background:
+        radial-gradient(circle at top right,
+            rgba(59, 130, 246, 0.16),
+            transparent 38%),
+        #1e293b;
+    border: 1px solid #334c7a;
+    border-radius: 16px;
+    box-shadow:
+        0 0 30px rgba(37, 99, 235, 0.14),
+        inset 0 1px 0 rgba(148, 163, 184, 0.05);
+}
+
+.two-factor-header {
+    text-align: center;
+    margin-bottom: 1.75rem;
+}
+
+.two-factor-icon {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.two-factor-eyebrow {
+    margin: 0 0 0.4rem;
+    color: #60a5fa;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+}
+
+.two-factor-header h1 {
+    margin-bottom: 0.5rem;
+}
+
+.two-factor-steps {
+    padding: 1.2rem 1.35rem;
+    margin-bottom: 1.5rem;
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid #334c7a;
+    border-radius: 12px;
+}
+
+.two-factor-steps h2 {
+    margin-top: 0;
+    margin-bottom: 0.8rem;
+    color: #bfdbfe;
+    font-size: 1.1rem;
+}
+
+.two-factor-steps ol {
+    margin: 0;
+    padding-left: 1.3rem;
+    color: #cbd5e1;
+}
+
+.two-factor-steps li {
+    margin: 0.35rem 0;
+}
+
+.two-factor-qr {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: fit-content;
+    margin: 0 auto 1.5rem;
+    padding: 1rem;
+    background: #f8fafc;
+    border: 1px solid #64748b;
+    border-radius: 12px;
+    box-shadow: 0 0 24px rgba(59, 130, 246, 0.12);
+}
+
+.two-factor-secret {
+    padding: 1rem 1.15rem;
+    background: rgba(15, 23, 42, 0.75);
+    border: 1px solid #334c7a;
+    border-radius: 10px;
+}
+
+.two-factor-secret h3 {
+    margin-top: 0;
+    color: #bfdbfe;
+    font-size: 1rem;
+}
+
+.secret-value {
+    margin-top: 0.75rem;
+    padding: 0.75rem;
+    overflow-wrap: anywhere;
+    background: #0b162c;
+    border: 1px solid #3b527d;
+    border-radius: 7px;
+    text-align: center;
+}
+
+.secret-value code {
+    color: #e2e8f0;
+    letter-spacing: 0.08em;
+}
+
+.two-factor-divider {
+    margin: 1.5rem 0;
+    border-top: 1px solid #334155;
+}
+
+.two-factor-card input[name="code"] {
+    text-align: center;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+}
+
+.two-factor-skip {
+    background: #475569;
+}
+
+.two-factor-skip:hover {
+    background: #334155;
+}
+
+/* Recovery codes */
+
+.recovery-card {
+    max-width: 680px;
+}
+
+.recovery-warning {
+    padding: 1rem 1.15rem;
+    margin-bottom: 1.5rem;
+    background: rgba(127, 29, 29, 0.28);
+    border: 1px solid #7f1d1d;
+    border-radius: 10px;
+    color: #fecaca;
+}
+
+.recovery-warning strong {
+    display: block;
+    margin-bottom: 0.3rem;
+    color: #fca5a5;
+}
+
+.recovery-warning p {
+    margin: 0;
+}
+
+.recovery-code-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+}
+
+.recovery-code {
+    padding: 0.85rem;
+    text-align: center;
+    background: #0f1b33;
+    border: 1px solid #334c7a;
+    border-radius: 8px;
+    box-shadow: 0 0 12px rgba(37, 99, 235, 0.06);
+}
+
+.recovery-code code {
+    color: #bfdbfe;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+.recovery-help {
+    margin-top: 1.5rem;
+}
+
+.two-factor-home-link {
+    display: inline-block;
+    margin-top: 0.75rem;
+    color: #93c5fd;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.two-factor-home-link:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 650px) {
+    .two-factor-card {
+        padding: 1.25rem;
+    }
+
+    .recovery-code-list {
+        grid-template-columns: 1fr;
+    }
+}

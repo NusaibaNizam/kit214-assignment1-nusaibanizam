@@ -25,6 +25,20 @@
       Explore the NASA Cosmic Time Machine
     </a>
   </p>
+  
+  @if(Auth::user()->two_factor_confirmed_at)
+  <p class="muted">
+    Two-factor authentication is enabled.
+  </p>
+  @else
+  <p>
+    <a
+      class="link"
+      href="{{ route('two-factor.setup') }}">
+      Set up authenticator-app security
+    </a>
+  </p>
+  @endif
 </div>
 
 @endsection
