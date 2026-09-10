@@ -12,19 +12,27 @@ class User extends Authenticatable
     use HasApiTokens, HasFactory, Notifiable;
 
     protected $fillable = [
-        'name', 'email', 'password',
-        'full_name', 'phone', 'location',
+        'name',
+        'email',
+        'password',
+        'full_name',
+        'phone',
+        'location',
     ];
 
     protected $hidden = [
-        'password', 'remember_token',
+        'password',
+        'remember_token',
     ];
 
     protected $casts = [
-        'email_verified_at' => 'datetime',
-        'password'          => 'hashed',
-        'full_name'         => \App\Casts\EncryptedRsa::class,
-        'phone'             => \App\Casts\EncryptedRsa::class,
-        'location'          => \App\Casts\EncryptedRsa::class,
+        'email_verified_at'         => 'datetime',
+        'password'                  => 'hashed',
+        'full_name'                 => \App\Casts\EncryptedRsa::class,
+        'phone'                     => \App\Casts\EncryptedRsa::class,
+        'location'                  => \App\Casts\EncryptedRsa::class,
+        'two_factor_secret'         => \App\Casts\EncryptedRsa::class,
+        'two_factor_confirmed_at'   => 'datetime',
+        'recovery_codes'            => 'encrypted:array',
     ];
 }
