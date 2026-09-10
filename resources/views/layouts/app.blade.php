@@ -21,7 +21,7 @@
                 <button type="submit" class="logout-btn">Logout</button>
             </form>
             <a href="{{ route('access-log') }}">
-                View access logs
+                Access-logs
             </a>
             @else
             <a href="{{ route('login') }}">Login</a>

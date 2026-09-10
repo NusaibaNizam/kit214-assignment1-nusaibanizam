@@ -35,18 +35,36 @@
         <a
             class="logs-tab active"
             href="{{ route('access-log', [
-                'format' => 'table',
-                'ip' => request('ip')
-            ]) }}">
+            'format' => 'table',
+            'ip' => request('ip')
+        ]) }}">
             Table view
         </a>
         <a
             class="logs-tab"
             href="{{ route('access-log', [
-                'format' => 'list',
-                'ip' => request('ip')
-            ]) }}">
+            'format' => 'list',
+            'ip' => request('ip')
+        ]) }}">
             List view
+        </a>
+        <a
+            class="logs-tab"
+            href="{{ route('access-log', [
+            'format' => 'json',
+            'ip' => request('ip')
+        ]) }}"
+            target="_blank">
+            Raw JSON
+        </a>
+        <a
+            class="logs-tab"
+            href="{{ route('access-log', [
+            'format' => 'xml',
+            'ip' => request('ip')
+        ]) }}"
+            target="_blank">
+            Raw XML
         </a>
     </div>
     @if($logs->isEmpty())
