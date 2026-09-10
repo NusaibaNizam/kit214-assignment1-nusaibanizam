@@ -21,7 +21,9 @@
   <hr>
 
   <p>
-    Coming next: NASA APOD explorer + access log + 2FA.
+    <a class="link" href="{{ route('nasa.index') }}">
+      Explore the NASA Cosmic Time Machine
+    </a>
   </p>
 </div>
 

@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\AccessLogController;
+use App\Http\Controllers\NasaController;
 
 /*
 |--------------------------------------------------------------------------
@@ -27,6 +28,8 @@ Route::middleware('guest')->group(function () {
 
 Route::middleware('auth')->group(function () {
     Route::view('/home', 'home')->name('home');
+    Route::get('/nasa', [NasaController::class, 'index'])->name('nasa.index');
+    Route::post('/nasa', [NasaController::class, 'search'])->name('nasa.search');
     Route::get('/access-log', [AccessLogController::class, 'index'])->name('access-log');
     Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
 });

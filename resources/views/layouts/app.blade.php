@@ -23,6 +23,9 @@
             <a href="{{ route('access-log') }}">
                 Access-logs
             </a>
+            <a href="{{ route('nasa.index') }}">
+                Cosmic Time-Machine
+            </a>
             @else
             <a href="{{ route('login') }}">Login</a>
             <a href="{{ route('register') }}">Register</a>
