@@ -14,6 +14,157 @@ use App\Models\User;
 
 class TwoFactorController extends Controller
 {
+    public function challenge()
+    {
+        if (! session()->has('two_factor_pending_user_id')) {
+            abort(403);
+        }
+
+        return view('two-factor.challenge');
+    }
+
+    public function verifyChallenge(Request $request)
+    {
+        $validated = $request->validate([
+            'code' => [
+                'required',
+                'digits:6',
+            ],
+        ]);
+
+        $pendingUserId = session('two_factor_pending_user_id');
+
+        if (! $pendingUserId) {
+            abort(403);
+        }
+
+        $user = User::find($pendingUserId);
+
+        if (! $user || ! $user->two_factor_secret) {
+            abort(403);
+        }
+
+        $google2fa = new Google2FA();
+
+        $valid = $google2fa->verifyKey(
+            $user->two_factor_secret,
+            $validated['code']
+        );
+
+        if (! $valid) {
+            return back()
+                ->withInput()
+                ->withErrors([
+                    'code' =>
+                    'That authenticator code is incorrect. '
+                        . 'Please try the current code again.',
+                ]);
+        }
+
+        Auth::login($user);
+
+        $request->session()->forget(
+            'two_factor_pending_user_id'
+        );
+
+        $request->session()->regenerate();
+
+        $request->session()->put(
+            'two_factor_passed',
+            true
+        );
+
+        return redirect()->intended(route('home'));
+    }
+
+    public function recovery()
+    {
+        if (! session()->has('two_factor_pending_user_id')) {
+            abort(403);
+        }
+
+        return view('two-factor.recovery');
+    }
+
+    public function verifyRecovery(Request $request)
+    {
+        $validated = $request->validate([
+            'recovery_code' => [
+                'required',
+                'string',
+                'min:10',
+                'max:64',
+            ],
+        ]);
+
+        $pendingUserId = session('two_factor_pending_user_id');
+
+        if (! $pendingUserId) {
+            abort(403);
+        }
+
+        $user = User::find($pendingUserId);
+
+        if (! $user || ! is_array($user->recovery_codes)) {
+            return back()->withErrors([
+                'recovery_code' =>
+                'No recovery codes are available for this account.',
+            ]);
+        }
+
+        $enteredCode = strtoupper(
+            str_replace(
+                [' ', '-'],
+                '',
+                $validated['recovery_code']
+            )
+        );
+
+        $remainingCodes = $user->recovery_codes;
+        $matched = false;
+
+        foreach ($remainingCodes as $index => $hashedCode) {
+            if (Hash::check($enteredCode, $hashedCode)) {
+                unset($remainingCodes[$index]);
+                $matched = true;
+                break;
+            }
+        }
+
+        if (! $matched) {
+            return back()
+                ->withInput()
+                ->withErrors([
+                    'recovery_code' =>
+                    'That recovery code is invalid or has already been used.',
+                ]);
+        }
+
+        $user->recovery_codes = array_values($remainingCodes);
+        $user->save();
+
+        Auth::login($user);
+
+        $request->session()->forget(
+            'two_factor_pending_user_id'
+        );
+
+        $request->session()->regenerate();
+
+        $request->session()->put(
+            'two_factor_passed',
+            true
+        );
+
+        return redirect()
+            ->intended(route('home'))
+            ->with(
+                'status',
+                'You signed in using a recovery code. '
+                    . 'Remember to create new codes if needed.'
+            );
+    }
+    
     public function setup()
     {
         $user = Auth::user();

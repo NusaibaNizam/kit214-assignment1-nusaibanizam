@@ -56,6 +56,24 @@ class LoginController extends Controller
 
             $request->session()->regenerate();
 
+            $user = Auth::user();
+            $request->session()->forget([
+                'two_factor_pending_user_id',
+                'two_factor_passed',
+            ]);
+            
+            if ($user->two_factor_confirmed_at) {
+                $pendingUserId = $user->id;
+                Auth::logout();
+                $request->session()->put(
+                    'two_factor_pending_user_id',
+                    $pendingUserId
+                );
+                return redirect()->route('two-factor.challenge');
+            }
+
+            $request->session()->put('two_factor_passed', false);
+
             return redirect()->intended(route('home'));
         }
 
