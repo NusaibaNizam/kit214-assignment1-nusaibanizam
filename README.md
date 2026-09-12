@@ -199,8 +199,6 @@ The main references used for this assignment were:
 
 Generative AI was used during the development of this assignment.
 
-ChatGPT was used to help explain programming concepts, debug problems, review parts of the implementation, and suggest approaches for some features. The application was tested and modified on my VM during development.
+Claude and ChatGPT was used to help explain programming concepts, debug problems, review parts of the implementation, and suggest approaches for some features. The application was tested and modified on my VM during development.
 
 I am responsible for the final code, configuration, testing and submitted work.
-
-No GitHub Copilot was used in this assignment.
