@@ -169,10 +169,8 @@ class TwoFactorController extends Controller
     {
         $user = Auth::user();
 
-        if (! $user instanceof User) {
-            return redirect()
-                ->route('home')
-                ->withErrors(['code' => 'Forbidden.']);
+        if (! $user instanceof User) { 
+             abort(403, 'Invalid user session. Please log in again.');
         }
         $google2fa = new Google2FA();
 
@@ -231,9 +229,7 @@ class TwoFactorController extends Controller
 
 
         if (! $user instanceof User) {
-            return redirect()
-                ->route('home')
-                ->withErrors(['code' => 'Forbidden.']);
+             abort(403, 'Invalid user session. Please log in again.');
         }
         if (! $user->two_factor_secret) {
             return back()->withErrors([

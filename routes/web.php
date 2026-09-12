@@ -33,8 +33,14 @@ Route::middleware('guest')->group(function () {
 
 Route::middleware('auth')->group(function () {
     Route::view('/home', 'home')->name('home');
-    Route::get('/nasa', [NasaController::class, 'index'])->name('nasa.index');
-    Route::post('/nasa', [NasaController::class, 'search'])->name('nasa.search');
+    // NASA requires login AND completed Two-Factor Authentication — logged-in users who skipped
+    // Two-Factor Authentication will hit RequiresTwoFactor middleware and receive HTTP 403.
+    Route::get('/nasa', [NasaController::class, 'index'])
+        ->middleware('requires.two_factor')
+        ->name('nasa.index');
+    Route::post('/nasa', [NasaController::class, 'search'])
+        ->middleware('requires.two_factor')
+        ->name('nasa.search');
     Route::get('/access-log', [AccessLogController::class, 'index'])->name('access-log');
     Route::get('/two-factor/setup', [TwoFactorController::class, 'setup'])->name('two-factor.setup');
     Route::post('/two-factor/setup/confirm', [TwoFactorController::class, 'confirmSetup'])->name('two-factor.setup.confirm');
