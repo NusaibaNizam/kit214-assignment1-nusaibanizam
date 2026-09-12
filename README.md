@@ -1,4 +1,4 @@
-# KIT214 Assignment 1
+# KIT514 Assignment 1
 ## Secure Login, Authenticator App Integration, and Discord Chatbot
 
 **Student:** Nusaiba Nizam  
@@ -89,7 +89,7 @@ Recovery codes are generated securely and stored in a protected form. Each recov
 
 The authenticator entry is labelled:
 
-`KIT214-514 Secure Login Program`
+`KIT514-514 Secure Login Program`
 
 ### Security Features
 
@@ -159,7 +159,7 @@ A screenshot of the authenticator app entry is included with this assignment.
 
 The entry is labelled:
 
-`KIT214-514 Secure Login Program`
+`KIT514-514 Secure Login Program`
 
 ## Testing
 
