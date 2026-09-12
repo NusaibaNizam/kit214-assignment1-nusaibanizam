@@ -159,7 +159,7 @@ A screenshot of the authenticator app entry is included with this assignment.
 
 The entry is labelled:
 
-`KIT514-514 Secure Login Program`
+`KIT214-514 Secure Login Program`
 
 ## Testing
 
