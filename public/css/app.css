@@ -41,27 +41,6 @@ header a:hover {
     text-decoration: underline;
 }
 
-.greeting {
-    color: #94a3b8;
-    margin-right: .75rem;
-}
-
-.inline-form {
-    display: inline;
-}
-
-.logout-btn {
-    width: auto;
-    margin: 0;
-    padding: .35rem .8rem;
-    font-size: .85rem;
-    background: #475569;
-}
-
-.logout-btn:hover {
-    background: #334155;
-}
-
 /* ---- Layout / main ---- */
 main {
     flex: 1;
@@ -218,11 +197,41 @@ a.link:hover {
 .nav-actions {
     display: flex;
     align-items: center;
-    gap: 15px;
+    gap: 1.25rem;
 }
 
-.nav-actions form {
+.nav-actions a {
+    color: #93c5fd;
+    text-decoration: none;
+}
+
+.nav-actions a:hover {
+    color: #bfdbfe;
+}
+
+.greeting {
+    color: #94a3b8;
+    margin-right: 0.25rem;
+}
+
+.inline-form {
     margin: 0;
+}
+
+.logout-btn {
+    width: auto;
+    margin: 0;
+    padding: 0.4rem 0.8rem;
+    background: #475569;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.logout-btn:hover {
+    background: #334155;
 }
 
 .logs-page {

@@ -23,8 +23,30 @@ class Handler extends ExceptionHandler
      */
     public function register(): void
     {
-        $this->reportable(function (Throwable $e) {
-            //
+        $this->renderable(function (Throwable $e, $request) {
+
+            if ($e instanceof \Symfony\Component\HttpKernel\Exception\HttpExceptionInterface) {
+
+                if ($e->getStatusCode() === 403) {
+                    return null;
+                }
+
+                return response()->view(
+                    'errors.error',
+                    [
+                        'exception' => $e,
+                    ],
+                    $e->getStatusCode()
+                );
+            }
+
+            return response()->view(
+                'errors.error',
+                [
+                    'exception' => $e,
+                ],
+                500
+            );
         });
     }
 }

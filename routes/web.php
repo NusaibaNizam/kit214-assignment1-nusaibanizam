@@ -6,6 +6,7 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\AccessLogController;
 use App\Http\Controllers\NasaController;
 use App\Http\Controllers\TwoFactorController;
+use App\Http\Controllers\DiscordWebhookController;
 
 /*
 |--------------------------------------------------------------------------
@@ -47,3 +48,6 @@ Route::middleware('auth')->group(function () {
     Route::post('/two-factor/setup/skip', [TwoFactorController::class, 'skip'])->name('two-factor.setup.skip');
     Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
 });
+
+Route::post('/discord/webhook', [DiscordWebhookController::class, 'handle'])
+    ->name('discord.webhook');

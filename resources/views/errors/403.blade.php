@@ -16,8 +16,6 @@
         <p>
             This page requires <strong>Two-Factor Authentication</strong>
             to be completed before you can access it.<br><br>
-            You are logged in, but your identity has not been verified
-            with your authenticator app for this session.
         </p>
         <div class="actions">
             <a href="{{ route('two-factor.setup') }}" class="btn btn-primary">

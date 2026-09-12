@@ -29,7 +29,7 @@ class LoginController extends Controller
      * and redirect the user to wherever they were headed (or /home).
      *
      * On failure: return with a generic "Login incorrect" error.
-     * The wording is deliberately identical for "unknown email" and
+     * The wording is deliberately identical for "unknown  name" and
      * "wrong password" to prevent username enumeration.
      */
     public function store(Request $request)
@@ -42,8 +42,8 @@ class LoginController extends Controller
         );
 
         $credentials = $request->validate([
-            'email' => 'required|email',
-            'password' => 'required|string'
+            'name' => 'required|string',
+            'password' => 'required|string',
         ]);
 
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
@@ -61,7 +61,7 @@ class LoginController extends Controller
                 'two_factor_pending_user_id',
                 'two_factor_passed',
             ]);
-            
+
             if ($user->two_factor_confirmed_at) {
                 $pendingUserId = $user->id;
                 Auth::logout();
@@ -84,8 +84,8 @@ class LoginController extends Controller
             'Invalid username or password'
         );
         return back()
-            ->withErrors(['email' => 'Login incorrect'])
-            ->onlyInput('email');
+            ->withErrors(['name' => 'Login incorrect'])
+            ->onlyInput('name');
     }
 
     /**

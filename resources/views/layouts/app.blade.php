@@ -15,20 +15,32 @@
         <strong>KIT514 Secure</strong>
         <nav class="nav-actions">
             @auth
-            <span>Hi, {{ auth()->user()->name }}</span>
-            <form method="POST" action="{{ route('logout') }}">
+            <span class="greeting">Hi, {{ auth()->user()->name }}</span>
+
+            @unless(request()->routeIs('home'))
+            <a href="{{ route('home') }}">Home</a>
+            @endunless
+
+            @unless(request()->routeIs('access-log'))
+            <a href="{{ route('access-log') }}">Access Logs</a>
+            @endunless
+
+            @unless(request()->routeIs('nasa.index'))
+            <a href="{{ route('nasa.index') }}">Cosmic Time-Machine Api</a>
+            @endunless
+
+            <form method="POST" action="{{ route('logout') }}" class="inline-form">
                 @csrf
                 <button type="submit" class="logout-btn">Logout</button>
             </form>
-            <a href="{{ route('access-log') }}">
-                Access-logs
-            </a>
-            <a href="{{ route('nasa.index') }}">
-                Cosmic Time-Machine
-            </a>
             @else
+            @unless(request()->routeIs('login'))
             <a href="{{ route('login') }}">Login</a>
+            @endunless
+
+            @unless(request()->routeIs('register'))
             <a href="{{ route('register') }}">Register</a>
+            @endunless
             @endauth
         </nav>
     </header>

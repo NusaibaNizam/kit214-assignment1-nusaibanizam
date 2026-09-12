@@ -18,24 +18,13 @@ class RequiresTwoFactor
     {
         if (Auth::check() && !session('two_factor_passed')) {
 
-            // Log BEFORE abort() — abort throws an exception, so anything
-            // after it in this method will never execute.
-            AccessLog::create([
-                'timestamp'   => now(),
-                'ip'          => $request->ip(),
-                'url'         => $request->fullUrl(),
-                'username'    => Auth::user()->name,
-                'allowed'     => false,
-                'method'      => $request->method(),
-                'path'        => $request->path(),
-                'route_name'  => optional($request->route())->getName() ?? 'unknown',
-                'status_code' => 403,
-                'event'       => 'two_factor_required',
-                'reason'      => 'Two-Factor Authentication not completed for this session',
-                'user_agent'  => $request->userAgent(),
-            ]);
+            $request->attributes->set('access_allowed', false);
+            $request->attributes->set('access_event', 'two_factor_required');
+            $request->attributes->set(
+                'access_reason',
+                'Two-Factor Authentication not completed for this session'
+            );
 
-            // Laravel automatically renders resources/views/errors/403.blade.php
             abort(403, 'Two-factor authentication required.');
         }
 
