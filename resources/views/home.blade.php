@@ -20,21 +20,21 @@
 
   <hr>
 
+  @if(session('two_factor_passed'))
   <p>
     <a class="link" href="{{ route('nasa.index') }}">
       Explore the NASA Cosmic Time Machine
     </a>
   </p>
-  
-  @if(Auth::user()->two_factor_confirmed_at)
+  @endif
+
+  @if(auth()->user()->two_factor_confirmed_at)
   <p class="muted">
     Two-factor authentication is enabled.
   </p>
   @else
   <p>
-    <a
-      class="link"
-      href="{{ route('two-factor.setup') }}">
+    <a class="link" href="{{ route('two-factor.setup') }}">
       Set up authenticator-app security
     </a>
   </p>

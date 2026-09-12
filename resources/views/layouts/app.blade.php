@@ -27,9 +27,9 @@
             <a href="{{ route('access-log') }}">Access Logs</a>
             @endunless
 
-            @unless(request()->routeIs('nasa.index'))
-            <a href="{{ route('nasa.index') }}">Cosmic Time-Machine Api</a>
-            @endunless
+            @if(session('two_factor_passed') && !request()->routeIs('nasa.index'))
+            <a href="{{ route('nasa.index') }}">Cosmic Time-Machine API</a>
+            @endif
 
             <form method="POST" action="{{ route('logout') }}" class="inline-form">
                 @csrf
