@@ -164,13 +164,13 @@ class TwoFactorController extends Controller
                     . 'Remember to create new codes if needed.'
             );
     }
-    
+
     public function setup()
     {
         $user = Auth::user();
 
-        if (! $user instanceof User) { 
-             abort(403, 'Invalid user session. Please log in again.');
+        if (! $user instanceof User) {
+            abort(403, 'Invalid user session. Please log in again.');
         }
         $google2fa = new Google2FA();
 
@@ -194,7 +194,7 @@ class TwoFactorController extends Controller
         }
 
         $issuer = 'KIT214-514 Secure Login Program';
-        $accountName = $user->username;
+        $accountName = $user->name;
 
         $qrUrl = $google2fa->getQRCodeUrl(
             $issuer,
@@ -229,7 +229,7 @@ class TwoFactorController extends Controller
 
 
         if (! $user instanceof User) {
-             abort(403, 'Invalid user session. Please log in again.');
+            abort(403, 'Invalid user session. Please log in again.');
         }
         if (! $user->two_factor_secret) {
             return back()->withErrors([
@@ -270,6 +270,8 @@ class TwoFactorController extends Controller
         $user->two_factor_confirmed_at = now();
         $user->recovery_codes = $hashedRecoveryCodes;
         $user->save();
+
+        $request->session()->put('two_factor_passed', true);
 
         return view('two-factor.recovery-codes', [
             'recoveryCodes' => $recoveryCodes,

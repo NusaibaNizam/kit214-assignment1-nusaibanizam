@@ -107,7 +107,11 @@
     </section>
     @else
     <div class="nasa-empty-state">
-        <div class="nasa-stars">✦ ✧ ✦</div>
+        <div class="nasa-stars">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-meteor"></i>
+            <i class="fa-solid fa-moon"></i>
+        </div>
 
         <p>
             Select a date above to discover a piece of the universe.
