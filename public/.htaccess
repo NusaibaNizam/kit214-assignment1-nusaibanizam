@@ -4,7 +4,7 @@
     </IfModule>
 
     RewriteEngine On
-    RewriteBase /Assignment1/
+    RewriteBase /a1
 
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
