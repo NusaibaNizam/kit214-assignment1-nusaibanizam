@@ -36,7 +36,7 @@ class NasaController extends Controller
         $apiKey = config('services.nasa.key');
 
         if (empty($apiKey)) {
-            return back()
+            return redirect()->route('nasa.index')
                 ->withInput()
                 ->withErrors([
                     'date' =>
@@ -64,7 +64,7 @@ class NasaController extends Controller
             $statusCode = $response->getStatusCode();
 
             if ($statusCode !== 200) {
-                return back()
+                return redirect()->route('nasa.index')
                     ->withInput()
                     ->withErrors([
                         'date' =>
@@ -80,7 +80,7 @@ class NasaController extends Controller
             $apod = json_decode($body, true);
 
             if (! is_array($apod) || isset($apod['code'])) {
-                return back()
+                return redirect()->route('nasa.index')
                     ->withInput()
                     ->withErrors([
                         'date' =>
@@ -96,7 +96,7 @@ class NasaController extends Controller
         } catch (ConnectException $exception) {
             report($exception);
 
-            return back()
+            return redirect()->route('nasa.index')
                 ->withInput()
                 ->withErrors([
                     'date' =>
@@ -106,7 +106,7 @@ class NasaController extends Controller
         } catch (RequestException $exception) {
             report($exception);
 
-            return back()
+            return redirect()->route('nasa.index')
                 ->withInput()
                 ->withErrors([
                     'date' =>
@@ -116,7 +116,7 @@ class NasaController extends Controller
         } catch (Throwable $exception) {
             report($exception);
 
-            return back()
+            return redirect()->route('nasa.index')
                 ->withInput()
                 ->withErrors([
                     'date' =>
