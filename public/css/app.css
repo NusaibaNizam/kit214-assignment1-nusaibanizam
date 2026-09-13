@@ -1,0 +1,915 @@
+/* =========================================================
+   KIT514 Secure — single stylesheet
+   ========================================================= */
+
+/* ---- Reset & base ---- */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: #0f172a;
+    color: #e2e8f0;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ---- Header / nav ---- */
+header {
+    background: #1e293b;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #334155;
+}
+
+header strong {
+    color: #f8fafc;
+}
+
+header a {
+    color: #93c5fd;
+    text-decoration: none;
+    margin-left: 1rem;
+}
+
+header a:hover {
+    text-decoration: underline;
+}
+
+/* ---- Layout / main ---- */
+main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+}
+
+/* ---- Card container ---- */
+.card {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 2rem;
+    width: 100%;
+    max-width: 440px;
+}
+
+.card-wide {
+    max-width: 600px;
+}
+
+h1 {
+    margin-top: 0;
+    color: #f8fafc;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #334155;
+    margin: 1.25rem 0;
+}
+
+/* ---- Forms ---- */
+label {
+    display: block;
+    margin: .75rem 0 .25rem;
+    color: #cbd5e1;
+    font-size: .9rem;
+}
+
+input[type=text],
+input[type=email],
+input[type=password] {
+    width: 100%;
+    padding: .6rem .75rem;
+    border: 1px solid #475569;
+    border-radius: 6px;
+    background: #0f172a;
+    color: #f8fafc;
+    font-size: .95rem;
+}
+
+input:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, .2);
+}
+
+button {
+    background: #3b82f6;
+    color: #fff;
+    padding: .65rem 1.25rem;
+    border: none;
+    border-radius: 6px;
+    font-size: .95rem;
+    cursor: pointer;
+    margin-top: 1rem;
+    width: 100%;
+}
+
+button:hover {
+    background: #2563eb;
+}
+
+.remember {
+    display: block;
+    margin-top: 1rem;
+    color: #cbd5e1;
+    font-size: .9rem;
+}
+
+.remember input {
+    margin-right: .4rem;
+}
+
+/* ---- Password field with Show/Hide button ---- */
+.input-group {
+    position: relative;
+}
+
+.pw-toggle {
+    position: absolute;
+    right: .4rem;
+    top: .4rem;
+    width: auto;
+    margin: 0;
+    padding: .25rem .6rem;
+    font-size: .75rem;
+    background: #475569;
+}
+
+.pw-toggle:hover {
+    background: #334155;
+}
+
+/* ---- Errors ---- */
+.errors {
+    background: #7f1d1d;
+    border: 1px solid #b91c1c;
+    padding: .75rem 1rem;
+    border-radius: 6px;
+    color: #fecaca;
+    margin-bottom: 1rem;
+}
+
+.errors ul {
+    margin: 0;
+    padding-left: 1.25rem;
+}
+
+.errors li {
+    margin: .15rem 0;
+}
+
+/* ---- Text helpers ---- */
+.muted {
+    color: #94a3b8;
+}
+
+.footnote {
+    color: #64748b;
+    font-size: .85rem;
+}
+
+.hint {
+    color: #64748b;
+    font-weight: normal;
+}
+
+a.link {
+    color: #93c5fd;
+    font-size: .9rem;
+    display: inline-block;
+    margin-top: 1rem;
+    text-decoration: none;
+}
+
+a.link:hover {
+    text-decoration: underline;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.nav-actions a {
+    color: #93c5fd;
+    text-decoration: none;
+}
+
+.nav-actions a:hover {
+    color: #bfdbfe;
+}
+
+.greeting {
+    color: #94a3b8;
+    margin-right: 0.25rem;
+}
+
+.inline-form {
+    margin: 0;
+}
+
+.logout-btn {
+    width: auto;
+    margin: 0;
+    padding: 0.4rem 0.8rem;
+    background: #475569;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.logout-btn:hover {
+    background: #334155;
+}
+
+.logs-page {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.logs-heading {
+    margin-bottom: 1.5rem;
+}
+
+.logs-heading h1 {
+    margin-bottom: 0.35rem;
+    color: #f8fafc;
+}
+
+.logs-heading p {
+    margin: 0;
+    color: #94a3b8;
+}
+
+/* Filter panel */
+.logs-filter {
+    display: flex;
+    align-items: end;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    padding: 1rem;
+    margin-bottom: 1rem;
+
+    background: rgba(15, 23, 42, 0.88);
+    border: 1px solid #334c7a;
+    border-radius: 12px;
+
+    box-shadow:
+        0 0 20px rgba(37, 99, 235, 0.10),
+        inset 0 1px 0 rgba(148, 163, 184, 0.05);
+}
+
+.logs-filter label {
+    display: block;
+    margin-bottom: 0.35rem;
+    color: #cbd5e1;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.logs-filter input {
+    width: 270px;
+    padding: 0.7rem 0.8rem;
+
+    border: 1px solid #3b527d;
+    border-radius: 7px;
+
+    background: #0b162c;
+    color: #e2e8f0;
+}
+
+.logs-filter input::placeholder {
+    color: #64748b;
+}
+
+.logs-filter input:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.18);
+}
+
+/* Buttons */
+.logs-button,
+.logs-link {
+    display: inline-block;
+    padding: 0.7rem 0.95rem;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.logs-button {
+    border: 0;
+    background: #2563eb;
+    color: white;
+}
+
+.logs-button:hover {
+    background: #3b82f6;
+}
+
+.logs-link {
+    background: #1e293b;
+    color: #cbd5e1;
+    border: 1px solid #334155;
+}
+
+.logs-link:hover {
+    background: #26344d;
+}
+
+/* Tabs */
+.logs-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.logs-tab {
+    padding: 0.55rem 0.9rem;
+    border-radius: 7px;
+    background: #16233b;
+    color: #94a3b8;
+    border: 1px solid #334155;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.logs-tab:hover {
+    color: #e2e8f0;
+    border-color: #3b527d;
+}
+
+.logs-tab.active {
+    background: #2563eb;
+    color: white;
+    border-color: #3b82f6;
+}
+
+/* Table */
+.logs-table-wrapper {
+    overflow-x: auto;
+    border: 1px solid #334c7a;
+    border-radius: 12px;
+
+    box-shadow:
+        0 0 25px rgba(37, 99, 235, 0.10);
+}
+
+.logs-table {
+    width: 100%;
+    min-width: 1150px;
+    border-collapse: collapse;
+    background: #0f1b33;
+}
+
+.logs-table th {
+    padding: 0.9rem;
+    background: #172b5c;
+    color: #e2e8f0;
+    text-align: left;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    border-bottom: 1px solid #3b527d;
+}
+
+.logs-table td {
+    padding: 0.85rem;
+    border-top: 1px solid #233453;
+    color: #cbd5e1;
+    vertical-align: top;
+}
+
+.logs-table tbody tr:hover {
+    background: #152746;
+}
+
+/* Request */
+.request-line {
+    display: block;
+    max-width: 380px;
+    overflow-wrap: anywhere;
+    color: #e2e8f0;
+    font-weight: 600;
+}
+
+.request-method {
+    color: #60a5fa;
+}
+
+.route-name {
+    color: #94a3b8;
+    font-size: 0.85rem;
+}
+
+/* Badges */
+.badge {
+    display: inline-block;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.badge-success {
+    background: #123c2b;
+    color: #86efac;
+}
+
+.badge-warning {
+    background: #453615;
+    color: #fcd34d;
+}
+
+.badge-danger {
+    background: #451c25;
+    color: #fca5a5;
+}
+
+/* Empty state */
+.logs-empty {
+    padding: 2rem;
+    border: 1px dashed #3b527d;
+    border-radius: 12px;
+    background: rgba(15, 23, 42, 0.75);
+    color: #94a3b8;
+    text-align: center;
+}
+
+/* List view */
+.logs-list {
+    display: grid;
+    gap: 1rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.logs-list-item {
+    padding: 1.25rem;
+
+    border: 1px solid #334c7a;
+    border-radius: 12px;
+
+    background: #0f1b33;
+
+    box-shadow:
+        0 0 20px rgba(37, 99, 235, 0.08);
+}
+
+.logs-list-item:hover {
+    border-color: #4f70ad;
+    background: #12203b;
+}
+
+.logs-list-request {
+    margin-bottom: 1rem;
+    font-size: 1rem;
+}
+
+.logs-list-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 1rem;
+}
+
+.log-label {
+    display: block;
+    margin-bottom: 0.2rem;
+    color: #64748b;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+/* NASA Cosmic Time Machine */
+
+.nasa-card {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 2rem;
+    background:
+        radial-gradient(circle at top right,
+            rgba(59, 130, 246, 0.18),
+            transparent 38%),
+        #1e293b;
+    border: 1px solid #334c7a;
+    border-radius: 16px;
+    box-shadow: 0 0 30px rgba(37, 99, 235, 0.14);
+}
+
+.nasa-eyebrow {
+    margin-bottom: 0.7rem;
+    color: #60a5fa;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+}
+
+.nasa-card h1 {
+    margin-bottom: 0.6rem;
+    color: #f8fafc;
+    font-size: 2.2rem;
+}
+
+.nasa-introduction {
+    max-width: 680px;
+    color: #cbd5e1;
+    line-height: 1.6;
+}
+
+.nasa-form {
+    display: flex;
+    align-items: end;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+}
+
+.nasa-form>div {
+    flex: 1;
+    min-width: 230px;
+}
+
+.nasa-form input[type="date"] {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #475569;
+    border-radius: 7px;
+    background: #0f172a;
+    color: #f8fafc;
+    font-size: 1rem;
+}
+
+.nasa-form button {
+    width: auto;
+    min-width: 190px;
+    margin-top: 0;
+    white-space: nowrap;
+}
+
+.nasa-result {
+    width: 100%;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #334155;
+}
+
+.nasa-result-heading {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.nasa-result-heading h2 {
+    margin: 0.4rem 0;
+    color: #f8fafc;
+    font-size: 1.6rem;
+    line-height: 1.3;
+}
+
+.nasa-result-label {
+    color: #60a5fa;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.nasa-date {
+    margin: 0;
+    color: #94a3b8;
+}
+
+.nasa-date-badge {
+    padding: 0.4rem 0.75rem;
+    border: 1px solid #3b82f6;
+    border-radius: 999px;
+    color: #bfdbfe;
+    font-size: 0.75rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* This prevents the NASA image from escaping the card. */
+.nasa-image-wrapper {
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+    border: 1px solid #334c7a;
+    border-radius: 12px;
+    background: #020617;
+}
+
+.nasa-image {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: 620px;
+    object-fit: contain;
+}
+
+.nasa-hd-link {
+    display: inline-block;
+    margin-top: 0.8rem;
+    color: #93c5fd;
+    text-decoration: none;
+}
+
+.nasa-hd-link:hover {
+    text-decoration: underline;
+}
+
+.nasa-video {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-height: 450px;
+    border: 1px solid #334c7a;
+    border-radius: 12px;
+}
+
+.nasa-copyright {
+    margin-top: 0.75rem;
+    color: #64748b;
+    font-size: 0.85rem;
+}
+
+.nasa-explanation {
+    margin-top: 1.5rem;
+    padding: 1.25rem;
+    border-left: 3px solid #3b82f6;
+    border-radius: 0 8px 8px 0;
+    background: rgba(15, 23, 42, 0.7);
+}
+
+.nasa-explanation h3 {
+    margin-top: 0;
+    color: #bfdbfe;
+}
+
+.nasa-explanation p {
+    color: #cbd5e1;
+    line-height: 1.7;
+}
+
+.nasa-empty-state {
+    margin-top: 2rem;
+    padding: 2rem;
+    border: 1px dashed #3b527d;
+    border-radius: 12px;
+    color: #94a3b8;
+    text-align: center;
+}
+
+.nasa-stars {
+    margin-bottom: 0.75rem;
+    color: #facc15;
+    font-size: 1.5rem;
+    letter-spacing: 0.5rem;
+}
+
+@media (max-width: 650px) {
+    .nasa-card {
+        padding: 1.25rem;
+    }
+
+    .nasa-card h1 {
+        font-size: 1.7rem;
+    }
+
+    .nasa-result-heading {
+        display: block;
+    }
+
+    .nasa-date-badge {
+        display: inline-block;
+        margin-top: 0.75rem;
+    }
+
+    .nasa-form button {
+        width: 100%;
+    }
+
+    .nasa-video {
+        min-height: 280px;
+    }
+}
+
+/* Two-Factor Authentication */
+
+.two-factor-card {
+    width: 100%;
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 2.25rem;
+    background:
+        radial-gradient(circle at top right,
+            rgba(59, 130, 246, 0.16),
+            transparent 38%),
+        #1e293b;
+    border: 1px solid #334c7a;
+    border-radius: 16px;
+    box-shadow:
+        0 0 30px rgba(37, 99, 235, 0.14),
+        inset 0 1px 0 rgba(148, 163, 184, 0.05);
+}
+
+.two-factor-header {
+    text-align: center;
+    margin-bottom: 1.75rem;
+}
+
+.two-factor-icon {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.two-factor-eyebrow {
+    margin: 0 0 0.4rem;
+    color: #60a5fa;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+}
+
+.two-factor-header h1 {
+    margin-bottom: 0.5rem;
+}
+
+.two-factor-steps {
+    padding: 1.2rem 1.35rem;
+    margin-bottom: 1.5rem;
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid #334c7a;
+    border-radius: 12px;
+}
+
+.two-factor-steps h2 {
+    margin-top: 0;
+    margin-bottom: 0.8rem;
+    color: #bfdbfe;
+    font-size: 1.1rem;
+}
+
+.two-factor-steps ol {
+    margin: 0;
+    padding-left: 1.3rem;
+    color: #cbd5e1;
+}
+
+.two-factor-steps li {
+    margin: 0.35rem 0;
+}
+
+.two-factor-qr {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: fit-content;
+    margin: 0 auto 1.5rem;
+    padding: 1rem;
+    background: #f8fafc;
+    border: 1px solid #64748b;
+    border-radius: 12px;
+    box-shadow: 0 0 24px rgba(59, 130, 246, 0.12);
+}
+
+.two-factor-secret {
+    padding: 1rem 1.15rem;
+    background: rgba(15, 23, 42, 0.75);
+    border: 1px solid #334c7a;
+    border-radius: 10px;
+}
+
+.two-factor-secret h3 {
+    margin-top: 0;
+    color: #bfdbfe;
+    font-size: 1rem;
+}
+
+.secret-value {
+    margin-top: 0.75rem;
+    padding: 0.75rem;
+    overflow-wrap: anywhere;
+    background: #0b162c;
+    border: 1px solid #3b527d;
+    border-radius: 7px;
+    text-align: center;
+}
+
+.secret-value code {
+    color: #e2e8f0;
+    letter-spacing: 0.08em;
+}
+
+.two-factor-divider {
+    margin: 1.5rem 0;
+    border-top: 1px solid #334155;
+}
+
+.two-factor-card input[name="code"] {
+    text-align: center;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+}
+
+.two-factor-skip {
+    background: #475569;
+}
+
+.two-factor-skip:hover {
+    background: #334155;
+}
+
+/* Recovery codes */
+
+.recovery-card {
+    max-width: 680px;
+}
+
+.recovery-warning {
+    padding: 1rem 1.15rem;
+    margin-bottom: 1.5rem;
+    background: rgba(127, 29, 29, 0.28);
+    border: 1px solid #7f1d1d;
+    border-radius: 10px;
+    color: #fecaca;
+}
+
+.recovery-warning strong {
+    display: block;
+    margin-bottom: 0.3rem;
+    color: #fca5a5;
+}
+
+.recovery-warning p {
+    margin: 0;
+}
+
+.recovery-code-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+}
+
+.recovery-code {
+    padding: 0.85rem;
+    text-align: center;
+    background: #0f1b33;
+    border: 1px solid #334c7a;
+    border-radius: 8px;
+    box-shadow: 0 0 12px rgba(37, 99, 235, 0.06);
+}
+
+.recovery-code code {
+    color: #bfdbfe;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+.recovery-help {
+    margin-top: 1.5rem;
+}
+
+.two-factor-home-link {
+    display: inline-block;
+    margin-top: 0.75rem;
+    color: #93c5fd;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.two-factor-home-link:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 650px) {
+    .two-factor-card {
+        padding: 1.25rem;
+    }
+
+    .recovery-code-list {
+        grid-template-columns: 1fr;
+    }
+}
